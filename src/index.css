@@ -1,0 +1,292 @@
+:root {
+  /* Modern Agency Press Kit Palette inspired by uploaded reference */
+  --bg-black: #0f100e;
+  --bg-surface: #161814;
+  --bg-elevated: #1c1f19;
+
+  --accent-lime: #c2f018;
+  --accent-lime-hover: #d4ff2e;
+  --accent-stage-blue: #2234a8;
+  --accent-stage-green: #16a34a;
+
+  --ink-white: #ffffff;
+  --ink-soft: #b6bbb0;
+  --ink-muted: #7b8075;
+  --ink-on-lime: #0f100e;
+
+  --hairline: rgba(255, 255, 255, 0.14);
+  --hairline-lime: rgba(194, 240, 24, 0.42);
+
+  --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-black);
+  color: var(--ink-white);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--bg-black);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--accent-lime);
+  color: var(--ink-on-lime);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-black);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(194, 240, 24, 0.45);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-lime);
+}
+
+.epk-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3.5rem);
+  position: relative;
+  z-index: 10;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Agency Section Headings */
+.ed-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-lime);
+}
+
+.ed-kicker::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--accent-lime);
+}
+
+.ed-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.8vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--ink-white);
+}
+
+/* Pill Tagline Badge (from reference image) */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.55rem 1.15rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  font-size: clamp(0.76rem, 2.6vw, 0.88rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-white);
+  width: fit-content;
+  max-width: 100%;
+}
+
+@media (max-width: 540px) {
+  .pill-badge {
+    border-radius: 12px;
+    padding: 0.6rem 0.95rem;
+  }
+}
+
+/* Clean Agency Buttons */
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.86rem 1.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid var(--hairline-lime);
+  background: rgba(194, 240, 24, 0.06);
+  color: var(--ink-white);
+  border-radius: 4px;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-btn:hover {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--ink-on-lime);
+  transform: translateY(-2px);
+}
+
+.ed-btn-primary {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--ink-on-lime);
+}
+
+.ed-btn-primary:hover {
+  background: var(--accent-lime-hover);
+  border-color: var(--accent-lime-hover);
+  color: var(--ink-on-lime);
+}
+
+.ed-btn-subtle {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-white);
+}
+
+.ed-btn-subtle:hover {
+  border-color: var(--accent-lime);
+  background: rgba(194, 240, 24, 0.14);
+  color: var(--ink-white);
+}
+
+/* Image Frame */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: #0a0b09;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.04);
+}
+
+/* Smooth Scroll Reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes spinRecord {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-disc {
+  animation: spinRecord 12s linear infinite;
+}
+
+.spin-disc.paused {
+  animation-play-state: paused;
+}
+
+@keyframes hotlineScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hotline-track {
+  display: flex;
+  width: max-content;
+  animation: hotlineScroll 16s linear infinite;
+}
+
+.hotline-track:hover {
+  animation-play-state: paused;
+}
+
+section {
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Studio-grade Print / Save-as-PDF Styles matching Website Theme */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  header,
+  .mobile-menu-btn,
+  canvas,
+  video,
+  .editorial-grain,
+  aside {
+    display: none !important;
+  }
+  body,
+  section {
+    background: #0f100e !important;
+    color: #ffffff !important;
+  }
+  section {
+    padding: 2rem 0 !important;
+    page-break-inside: avoid;
+  }
+}
