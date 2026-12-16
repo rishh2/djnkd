@@ -11,9 +11,11 @@ const STAGE_REEL_FRAMES = [
 // Pure Soft Club & Disco Ambient Lights (Zero lasers, zero sharp beams) + luminous subtle video reel
 export default function AmbientMotionBg() {
   const canvasRef = useRef(null);
+  const videoRef = useRef(null);
   const pointerRef = useRef({ x: 0.5, y: 0.4 });
   const [frameIdx, setFrameIdx] = useState(0);
   const [hasVideoReel, setHasVideoReel] = useState(true);
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -21,6 +23,49 @@ export default function AmbientMotionBg() {
     }, 6200);
     return () => clearInterval(id);
   }, []);
+
+  // Ensure mobile browsers (iOS Safari / Android Chrome / Low Power Mode) reliably start & resume the background video
+  useEffect(() => {
+    if (!hasVideoReel) return;
+    const v = videoRef.current;
+    if (!v) return;
+
+    v.defaultMuted = true;
+    v.muted = true;
+    v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+
+    const tryPlay = () => {
+      if (!v || !v.paused) return;
+      const p = v.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => setVideoPlaying(true)).catch(() => {});
+      }
+    };
+
+    const onVisibility = () => {
+      if (!document.hidden) tryPlay();
+    };
+
+    tryPlay();
+    v.addEventListener('loadedmetadata', tryPlay);
+    v.addEventListener('canplay', tryPlay);
+    window.addEventListener('touchstart', tryPlay, { passive: true });
+    window.addEventListener('pointerdown', tryPlay, { passive: true });
+    window.addEventListener('scroll', tryPlay, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      v.removeEventListener('loadedmetadata', tryPlay);
+      v.removeEventListener('canplay', tryPlay);
+      window.removeEventListener('touchstart', tryPlay);
+      window.removeEventListener('pointerdown', tryPlay);
+      window.removeEventListener('scroll', tryPlay);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [hasVideoReel]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -47,7 +92,7 @@ export default function AmbientMotionBg() {
 
     // Soft floating disco bokeh particles (pure circular lights, no lines)
     const bokehCount = 36;
-    const bokehColors = ['194, 240, 24', '0, 229, 255', '255, 46, 147', '59, 130, 246', '168, 85, 247'];
+    const bokehColors = ['255, 253, 1', '0, 229, 255', '255, 46, 147', '59, 130, 246', '168, 85, 247'];
     const bokeh = Array.from({ length: bokehCount }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -60,10 +105,10 @@ export default function AmbientMotionBg() {
 
     // Drifting soft circular club / disco light pools
     const clubLights = [
-      { bx: 0.22, by: 0.28, rx: 0.12, ry: 0.1, sx: 0.42, sy: 0.31, radius: 0.46, rgb: '194, 240, 24', baseA: 0.14 },
+      { bx: 0.22, by: 0.28, rx: 0.12, ry: 0.1, sx: 0.42, sy: 0.31, radius: 0.46, rgb: '255, 253, 1', baseA: 0.14 },
       { bx: 0.78, by: 0.3, rx: 0.13, ry: 0.12, sx: 0.35, sy: 0.48, radius: 0.48, rgb: '34, 82, 220', baseA: 0.16 },
       { bx: 0.52, by: 0.65, rx: 0.16, ry: 0.1, sx: 0.29, sy: 0.37, radius: 0.44, rgb: '255, 46, 147', baseA: 0.11 },
-      { bx: 0.32, by: 0.72, rx: 0.14, ry: 0.11, sx: 0.38, sy: 0.26, radius: 0.42, rgb: '16, 185, 129', baseA: 0.11 }
+      { bx: 0.32, by: 0.72, rx: 0.14, ry: 0.11, sx: 0.38, sy: 0.26, radius: 0.42, rgb: '255, 253, 1', baseA: 0.1 }
     ];
 
     const freq = new Uint8Array(64);
@@ -145,14 +190,14 @@ export default function AmbientMotionBg() {
       style={{
         position: 'fixed',
         inset: 0,
-        width: '100vw',
-        height: '100vh',
+        width: '100%',
+        height: '100%',
         pointerEvents: 'none',
         zIndex: 1,
         overflow: 'hidden'
       }}
     >
-      {!hasVideoReel &&
+      {(!hasVideoReel || !videoPlaying) &&
         STAGE_REEL_FRAMES.map((src, idx) => {
           const active = idx === frameIdx;
           return (
@@ -166,7 +211,7 @@ export default function AmbientMotionBg() {
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                opacity: active ? 0.2 : 0,
+                opacity: active ? 0.16 : 0,
                 transform: active ? 'scale(1.06)' : 'scale(1.0)',
                 filter: 'blur(2px) brightness(1.2) saturate(1.1) contrast(1.08)',
                 transition: 'opacity 2.4s ease-in-out, transform 7.5s ease-out'
@@ -177,10 +222,16 @@ export default function AmbientMotionBg() {
 
       {hasVideoReel && (
         <video
+          ref={videoRef}
+          src="/videos/background-visual.mp4"
           autoPlay
           loop
           muted
           playsInline
+          preload="auto"
+          disablePictureInPicture
+          disableRemotePlayback
+          onPlaying={() => setVideoPlaying(true)}
           onError={() => setHasVideoReel(false)}
           style={{
             position: 'absolute',
@@ -188,12 +239,12 @@ export default function AmbientMotionBg() {
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            opacity: 0.28,
-            filter: 'brightness(1.55) contrast(1.12) saturate(1.18)'
+            opacity: videoPlaying ? 0.3 : 0,
+            transform: 'translateZ(0)',
+            filter: 'brightness(1.38) contrast(1.08) saturate(1.14)',
+            transition: 'opacity 0.6s ease'
           }}
-        >
-          <source src="/videos/background-visual.mp4" type="video/mp4" />
-        </video>
+        />
       )}
 
       <div

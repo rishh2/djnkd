@@ -46,7 +46,7 @@ export default function BioTelemetrySection() {
       id="bio"
       style={{
         background:
-          'linear-gradient(155deg, rgba(25, 32, 16, 0.94) 0%, rgba(18, 22, 16, 0.94) 52%, rgba(15, 16, 14, 0.96) 100%)',
+          'linear-gradient(155deg, rgba(30, 29, 14, 0.94) 0%, rgba(20, 20, 14, 0.94) 52%, rgba(15, 16, 14, 0.96) 100%)',
         borderBottom: '1px solid var(--hairline)'
       }}
     >
@@ -65,7 +65,7 @@ export default function BioTelemetrySection() {
             <div>
               <span className="ed-kicker">01 — About &amp; Biography</span>
               <h2 className="ed-title" style={{ marginTop: '0.85rem', lineHeight: 1.05 }}>
-                TEN YEARS OF{' '}
+                15+ YEARS OF{' '}
                 <span style={{ color: 'var(--accent-lime)' }}>DANCEFLOOR CRAFT</span>
               </h2>
             </div>
@@ -161,14 +161,15 @@ export default function BioTelemetrySection() {
               className="photo-frame"
               style={{
                 minHeight: '380px',
-                border: '1px solid var(--hairline-lime)',
+                border: '3px solid var(--accent-lime)',
                 borderRadius: '4px',
-                background: '#0a0b09'
+                background: '#0a0b09',
+                boxShadow: '0 18px 46px rgba(0, 0, 0, 0.55)'
               }}
             >
               <img
                 src="/images/nkd-bio-bw.jpg"
-                alt="DJ NKD — Navin Kumar Dwivedi"
+                alt="NKD — Naveen Kumar Dwivedi"
                 style={{
                   objectFit: 'cover',
                   objectPosition: 'center center',
@@ -274,7 +275,7 @@ export default function BioTelemetrySection() {
                 <div
                   style={{
                     padding: '1.25rem',
-                    background: 'rgba(194, 240, 24, 0.1)',
+                    background: 'rgba(255, 253, 1, 0.1)',
                     border: '1px solid var(--hairline-lime)',
                     borderRadius: '4px'
                   }}
@@ -299,7 +300,7 @@ export default function BioTelemetrySection() {
                 <div
                   style={{
                     padding: '1.25rem',
-                    background: 'rgba(194, 240, 24, 0.1)',
+                    background: 'rgba(255, 253, 1, 0.1)',
                     border: '1px solid var(--hairline-lime)',
                     borderRadius: '4px'
                   }}
@@ -365,13 +366,12 @@ export default function BioTelemetrySection() {
               {PLAYED_ALONGSIDE.map((artist, idx) => (
                 <span key={artist} style={{ display: 'inline-flex', alignItems: 'baseline', gap: '1.1rem' }}>
                   <span
-                    className={idx % 2 === 1 ? 'font-serif' : ''}
                     style={{
-                      fontSize: idx % 2 === 1 ? '1.35rem' : '0.92rem',
-                      fontStyle: idx % 2 === 1 ? 'italic' : 'normal',
+                      fontSize: '0.92rem',
+                      fontStyle: 'normal',
                       fontWeight: 700,
-                      letterSpacing: idx % 2 === 1 ? '0' : '0.06em',
-                      textTransform: idx % 2 === 1 ? 'none' : 'uppercase',
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
                       color: idx % 3 === 0 ? 'var(--accent-lime)' : '#ffffff'
                     }}
                   >

@@ -1,4 +1,4 @@
-// Hybrid Audio Engine for DJ NKD EPK
+// Hybrid Audio Engine for NKD EPK
 // Plays real MP3/M4A official audio previews when track.previewUrl is present,
 // and generates distinct multi-instrument Web Audio grooves per track when no external preview exists.
 

@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: 'Booking', href: '#booking' }
 ];
 
-const HOTLINE_TEXT = 'DJ NKD · BHOPAL, INDIA · BOOKINGS OPEN';
+const HOTLINE_TEXT = 'NKD · BHOPAL, INDIA · BOOKINGS OPEN';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -60,7 +60,7 @@ export default function Navbar() {
             flexShrink: 0
           }}
         >
-          <NkdLogo height={22} />
+          <NkdLogo height={26} />
         </a>
 
         {/* Moving Hotline Strip in Top Bar (sits cleanly beside the 3-line menu on mobile & alongside nav on desktop) */}
@@ -68,7 +68,7 @@ export default function Navbar() {
           href={ARTIST_PROFILE.whatsappUrl}
           target="_blank"
           rel="noreferrer"
-          aria-label="DJ NKD Bhopal India Bookings Open"
+          aria-label="NKD Bhopal India Bookings Open"
           className="hotline-pill"
           style={{
             flex: '1 1 auto',
@@ -79,7 +79,7 @@ export default function Navbar() {
             alignItems: 'center',
             gap: '0.45rem',
             padding: '0.32rem 0.65rem',
-            background: 'rgba(194, 240, 24, 0.1)',
+            background: 'rgba(255, 253, 1, 0.1)',
             border: '1px solid var(--hairline-lime)',
             borderRadius: '999px',
             textDecoration: 'none'

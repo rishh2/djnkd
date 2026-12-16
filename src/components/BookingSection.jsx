@@ -48,7 +48,7 @@ export default function BookingSection() {
 
   const buildWhatsappInquiryUrl = () => {
     const greeting = [
-      'Hello DJ NKD Team! I would like to book DJ NKD for an upcoming event.',
+      'Hello NKD Team! I would like to book NKD for an upcoming event.',
       form.name ? `Name/Agency: ${form.name}` : '',
       form.email ? `Email: ${form.email}` : '',
       form.venue ? `Venue/City: ${form.venue}` : '',
@@ -93,7 +93,7 @@ export default function BookingSection() {
               <div>
                 <span className="ed-kicker">07 — Bookings &amp; Get In Touch</span>
                 <h2 className="ed-title" style={{ marginTop: '0.85rem' }}>
-                  BOOK <span style={{ color: 'var(--accent-lime)' }}>DJ NKD</span>
+                  BOOK <span style={{ color: 'var(--accent-lime)' }}>NKD</span>
                 </h2>
                 <p
                   style={{
@@ -184,7 +184,7 @@ export default function BookingSection() {
                         marginTop: '0.2rem'
                       }}
                     >
-                      <Mail size={14} color="#c2f018" />
+                      <Mail size={14} color="#fffd01" />
                       {ARTIST_PROFILE.bookingEmail}
                     </a>
                   </div>
@@ -197,7 +197,7 @@ export default function BookingSection() {
                       alignItems: 'center',
                       gap: '0.35rem',
                       padding: '0.4rem 0.75rem',
-                      background: 'rgba(194, 240, 24, 0.12)',
+                      background: 'rgba(255, 253, 1, 0.12)',
                       border: '1px solid var(--hairline-lime)',
                       color: 'var(--accent-lime)',
                       fontSize: '0.68rem',
@@ -233,7 +233,7 @@ export default function BookingSection() {
                       WhatsApp Booking Desk
                     </div>
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: '#ffffff', fontSize: '0.94rem', fontWeight: 600, marginTop: '0.2rem' }}>
-                      <Phone size={14} color="#c2f018" />
+                      <Phone size={14} color="#fffd01" />
                       {ARTIST_PROFILE.bookingPhone}
                     </div>
                   </div>
@@ -283,7 +283,7 @@ export default function BookingSection() {
                         onMouseLeave={(e) => (e.currentTarget.style.color = '#ffffff')}
                       >
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', fontSize: '0.92rem' }}>
-                          <Icon size={15} color="#c2f018" />
+                          <Icon size={15} color="#fffd01" />
                           <span>{social.cta}</span>
                         </span>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.78rem', color: 'var(--ink-soft)' }}>
@@ -307,7 +307,7 @@ export default function BookingSection() {
                   onClick={() => window.print()}
                   className="ed-btn ed-btn-subtle"
                 >
-                  <Printer size={14} color="#c2f018" />
+                  <Printer size={14} color="#fffd01" />
                   Save EPK as PDF
                 </button>
 
@@ -349,7 +349,7 @@ export default function BookingSection() {
                     been prepared for WhatsApp (<strong>{ARTIST_PROFILE.bookingPhone}</strong>). You can also email us at{' '}
                     <a
                       href={`mailto:${ARTIST_PROFILE.bookingEmail}?subject=${encodeURIComponent(
-                        `Booking Inquiry: ${form.venue || 'DJ NKD Live'}`
+                        `Booking Inquiry: ${form.venue || 'NKD Live'}`
                       )}`}
                       style={{ color: 'var(--accent-lime)' }}
                     >
@@ -476,8 +476,8 @@ export default function BookingSection() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <NkdLogo height={20} />
-              <span>Navin Kumar Dwivedi · Official Electronic Press Kit</span>
+              <NkdLogo height={24} />
+              <span>Naveen Kumar Dwivedi · Official Electronic Press Kit</span>
             </div>
             <span style={{ letterSpacing: '0.08em', color: 'var(--accent-lime)', overflowWrap: 'anywhere' }}>
               {ARTIST_PROFILE.bookingEmail} · {ARTIST_PROFILE.bookingPhone} · Bhopal, India
@@ -504,7 +504,7 @@ export default function BookingSection() {
                 gap: '0.45rem',
                 padding: '0.28rem 0.6rem 0.28rem 0.32rem',
                 borderRadius: '6px',
-                border: '1px solid rgba(194, 240, 24, 0.22)',
+                border: '1px solid rgba(255, 253, 1, 0.22)',
                 background: 'rgba(255, 255, 255, 0.03)',
                 color: '#ffffff',
                 textDecoration: 'none',
@@ -540,7 +540,7 @@ const inputStyle = {
   width: '100%',
   padding: '0.9rem 1rem',
   background: 'var(--bg-black)',
-  border: '1px solid rgba(194, 240, 24, 0.25)',
+  border: '1px solid rgba(255, 253, 1, 0.25)',
   borderRadius: '4px',
   color: '#ffffff',
   fontFamily: 'var(--font-sans)',

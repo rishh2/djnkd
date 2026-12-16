@@ -75,7 +75,7 @@ export default function PressSection() {
                   style={{
                     aspectRatio: '4 / 3',
                     background: '#161814',
-                    border: '1px solid var(--hairline-lime)'
+                    border: '2.5px solid var(--accent-lime)'
                   }}
                 >
                   <img

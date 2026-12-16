@@ -4,6 +4,11 @@ import { ALL_RELEASES, ARTIST_PROFILE, SPOTIFY_ARTIST_ID, TRACKS } from '../data
 import { synthEngine } from '../audio/synthEngine';
 import RevealOnScroll from './RevealOnScroll';
 
+const YT_FEATURED_VIDEOS = [
+  { id: 'BkDRynP-hLM', label: 'Posham Pa (Official Lyrical Video)' },
+  { id: 'cdmn3dDvtmY', label: 'Ram Siya Ram (Official Remix)' }
+];
+
 export default function AudioDeckSection() {
   const [audioState, setAudioState] = useState({
     isPlaying: synthEngine.isPlaying,
@@ -11,8 +16,8 @@ export default function AudioDeckSection() {
     mode: synthEngine.mode
   });
   const [embedTrackId, setEmbedTrackId] = useState(null);
-  // Default featured YouTube video ID from DJ NKD: Ram Siya Ram (cdmn3dDvtmY)
-  const [activeYtVideoId, setActiveYtVideoId] = useState('cdmn3dDvtmY');
+  // Featured YouTube video IDs from NKD (@djnkdindia)
+  const [activeYtVideoId, setActiveYtVideoId] = useState('BkDRynP-hLM');
   const [ytAutoplay, setYtAutoplay] = useState(false);
 
   useEffect(() => {
@@ -109,7 +114,7 @@ export default function AudioDeckSection() {
                 className="ed-btn ed-btn-subtle"
                 style={{ padding: '0.7rem 1.25rem', fontSize: '0.72rem' }}
               >
-                <Youtube size={13} color="#c2f018" /> Subscribe YouTube
+                <Youtube size={13} color="#fffd01" /> Subscribe on YouTube
               </a>
               <a
                 href="https://soundcloud.com/djnkd"
@@ -182,7 +187,7 @@ export default function AudioDeckSection() {
                     textDecoration: 'none'
                   }}
                 >
-                  Subscribe
+                  Subscribe on YouTube
                 </a>
               </div>
 
@@ -198,7 +203,7 @@ export default function AudioDeckSection() {
                 }}
               >
                 <iframe
-                  title="DJ NKD Official YouTube Player"
+                  title="NKD Official YouTube Player"
                   src={ytEmbedSrc}
                   width="100%"
                   height="100%"
@@ -208,9 +213,40 @@ export default function AudioDeckSection() {
                 />
               </div>
 
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                {YT_FEATURED_VIDEOS.map((vid) => {
+                  const selected = activeYtVideoId === vid.id;
+                  return (
+                    <button
+                      key={vid.id}
+                      type="button"
+                      onClick={() => {
+                        synthEngine.stop();
+                        setActiveYtVideoId(vid.id);
+                        setYtAutoplay(true);
+                      }}
+                      style={{
+                        background: selected ? 'var(--accent-lime)' : 'rgba(255, 255, 255, 0.05)',
+                        color: selected ? '#0f100e' : '#ffffff',
+                        border: selected ? '1px solid var(--accent-lime)' : '1px solid var(--hairline)',
+                        borderRadius: '4px',
+                        padding: '0.32rem 0.65rem',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        letterSpacing: '0.06em',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {vid.label}
+                    </button>
+                  );
+                })}
+              </div>
+
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.76rem', color: 'var(--ink-soft)' }}>
-                  Now Featured: Ram Siya Ram (Official Remix)
+                  Now Featured:{' '}
+                  {YT_FEATURED_VIDEOS.find((v) => v.id === activeYtVideoId)?.label || 'Official YouTube Release'}
                 </span>
                 <a
                   href="https://www.youtube.com/@djnkdindia"
@@ -259,7 +295,7 @@ export default function AudioDeckSection() {
                     gap: '0.45rem'
                   }}
                 >
-                  <Music size={15} /> Official Spotify Player — DJ NKD
+                  <Music size={15} /> Official Spotify Player — NKD
                 </span>
                 {embedTrackId && (
                   <button
@@ -281,7 +317,7 @@ export default function AudioDeckSection() {
               </div>
 
               <iframe
-                title="DJ NKD Official Spotify Player"
+                title="NKD Official Spotify Player"
                 src={embedSrc}
                 width="100%"
                 height="352"
@@ -340,7 +376,7 @@ export default function AudioDeckSection() {
                       padding: '1rem',
                       borderRadius: '4px',
                       border: `1px solid ${isSelected ? 'var(--accent-lime)' : 'var(--hairline)'}`,
-                      background: isSelected ? 'rgba(194, 240, 24, 0.08)' : 'var(--bg-surface)',
+                      background: isSelected ? 'rgba(255, 253, 1, 0.08)' : 'var(--bg-surface)',
                       cursor: 'pointer',
                       display: 'flex',
                       flexWrap: 'wrap',
@@ -456,7 +492,7 @@ export default function AudioDeckSection() {
                 Press Kit Discography — All {ALL_RELEASES.length} Releases
               </h3>
               <span style={{ fontSize: '0.78rem', color: 'var(--ink-soft)' }}>
-                Catalog 01–13
+                Catalog 01–{String(ALL_RELEASES.length).padStart(2, '0')}
               </span>
             </div>
 
@@ -465,7 +501,7 @@ export default function AudioDeckSection() {
                 style={{
                   marginBottom: '1.25rem',
                   padding: '0.85rem 1rem',
-                  background: 'rgba(194, 240, 24, 0.1)',
+                  background: 'rgba(255, 253, 1, 0.1)',
                   border: '1px solid var(--hairline-lime)',
                   borderRadius: '4px',
                   display: 'flex',

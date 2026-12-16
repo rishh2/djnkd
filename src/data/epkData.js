@@ -10,27 +10,27 @@ export const DRIVE_LINKS = {
 };
 
 export const ARTIST_PROFILE = {
-  moniker: 'DJ NKD',
-  fullName: 'Navin Kumar Dwivedi',
-  roleLine: 'DJ | MUSIC PRODUCER | REMIXER',
+  moniker: 'NKD',
+  fullName: 'Naveen Kumar Dwivedi',
+  roleLine: 'MUSIC PRODUCER | REMIXER',
   locationLine: 'BHOPAL, INDIA',
-  tagline: 'House DJ · Music Producer · Bollywood & Electronic Remixer',
+  tagline: 'Music Producer · Bollywood & Electronic Remixer',
   setDuration: '90 – 120 Minutes',
   bookingStatus: 'Available for Clubs, Festivals & Private Events',
   bookingPhone: '+91 7477081818',
   bookingEmail: 'djnkdbookings@gmail.com',
   whatsappUrl:
-    'https://wa.me/917477081818?text=Hello%20DJ%20NKD%20Team!%20I%20would%20like%20to%20book%20DJ%20NKD%20for%20an%20upcoming%20event.%20Please%20share%20availability%20and%20booking%20details.',
+    'https://wa.me/917477081818?text=Hello%20NKD%20Team!%20I%20would%20like%20to%20book%20NKD%20for%20an%20upcoming%20event.%20Please%20share%20availability%20and%20booking%20details.',
   shortBio:
-    'A House DJ, Producer, and Remixer from Bhopal with over 10 years of production craft, 1,000+ live performances, 500+ Bollywood & electronic remixes, and regular airplay on Radio Mirchi 98.3 FM.',
+    'A Music Producer and Remixer from Bhopal with over 15+ years of production craft, 1,000+ live performances, 500+ Bollywood & electronic remixes, and regular airplay on Radio Mirchi 98.3 FM.',
   longBio: [
-    'NKD (Navin Kumar Dwivedi) is a House DJ, Producer, and Remixer from Bhopal whose career spans some of the most prestigious clubs and music festivals across India. Known for his technically sharp, distinctively energetic mixing behind the decks, he has covered ground far beyond his years to establish a commanding national presence.',
+    'NKD (Naveen Kumar Dwivedi) is a Music Producer and Remixer from Bhopal whose career spans some of the most prestigious clubs and music festivals across India. Known for his technically sharp, distinctively energetic live sets, he has covered ground far beyond his years to establish a commanding national presence.',
     'Recognized as one of India’s premier Bollywood remix producers with over 500+ remixes and regular airplay on Radio Mirchi 98.3 FM, NKD pairs crowd-defining club sensibilities with original electronic compositions released worldwide on Spotify and major streaming platforms via Drop Wave House Session and Ryteam Records.'
   ],
   metrics: [
     { label: 'Live Performances', value: 1000, suffix: '+' },
     { label: 'Bollywood & EDM Remixes', value: 500, suffix: '+' },
-    { label: 'Years in Production', value: 10, suffix: '+' },
+    { label: 'Years in Production', value: 15, suffix: '+' },
     { label: 'Standard Set Length', value: 120, suffix: ' Min' }
   ],
   festivals: [
@@ -38,7 +38,7 @@ export const ARTIST_PROFILE = {
     'Vh1 Supersonic',
     'Tandav Music Festival',
     'Club Mirchi All Stars',
-    'Radio Mirchi National DJ Hunt Winner'
+    'Mirchimix National DJ Hunt Winner'
   ],
   supportedBy: ['DJ Nyk', 'Lizza Brown', 'Progressive Brothers', 'Paroma'],
   labels: ['Drop Wave House Session', 'Ryteam Records'],
@@ -77,12 +77,30 @@ export const ARTIST_PROFILE = {
   ]
 };
 
-// Real tracks fetched directly from DJ NKD's official Spotify artist profile (7gl85BqSjY7WmOAR0xxUFt)
+// Real tracks fetched directly from NKD's official Spotify artist profile (7gl85BqSjY7WmOAR0xxUFt)
 export const TRACKS = [
+  {
+    id: 'resonance',
+    spotifyTrackId: '1YHGBYijcdnQXPEO0dKDmq',
+    number: '01',
+    title: 'Resonance',
+    artist: 'NKD',
+    label: 'Latest Spotify Release',
+    year: 'Spotify',
+    bpm: 126,
+    key: 'A Min',
+    duration: '03:20',
+    cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02305398f393c39d9660b3ecdc',
+    previewUrl: 'https://p.scdn.co/mp3-preview/9d875502333e6604a3f370bf2c0d2b64735c1d0e',
+    spotifyUrl: 'https://open.spotify.com/track/1YHGBYijcdnQXPEO0dKDmq?si=33TEzdsgS9Ojx2j5TDrAXQ&utm_source=copy-link',
+    youtubeUrl: 'https://www.youtube.com/results?search_query=NKD+Resonance',
+    description: 'Latest official release by NKD streaming on Spotify.',
+    synthPreset: { bpm: 126, baseFreq: 55.0, notes: [55.0, 65.41, 82.41, 55.0], filterBase: 520, resonance: 9, accent: 'hypnotic' }
+  },
   {
     id: 'la-rue',
     spotifyTrackId: '3hW17yrv7Do6KJp6Es9uQj',
-    number: '01',
+    number: '02',
     title: 'La rue',
     artist: 'W.M.G, NKD',
     label: 'Spotify Official Release',
@@ -100,7 +118,7 @@ export const TRACKS = [
   {
     id: 'what-i-believe',
     spotifyTrackId: '0WUfzubDBLmpnv6sFcBqfC',
-    number: '02',
+    number: '03',
     title: 'What I Believe',
     artist: 'NKD',
     label: 'Spotify Top Track',
@@ -118,7 +136,7 @@ export const TRACKS = [
   {
     id: 'whats-that-noise',
     spotifyTrackId: '5gXmDjMls2sK2CBCcVYl2r',
-    number: '03',
+    number: '04',
     title: "What's That Noise",
     artist: 'NKD',
     label: 'Spotify Official Release',
@@ -136,7 +154,7 @@ export const TRACKS = [
   {
     id: 'dont-miss-you',
     spotifyTrackId: '1eWZYGHECi7FczwPnEMZrq',
-    number: '04',
+    number: '05',
     title: "Don't Miss You",
     artist: 'NKD',
     label: 'Spotify Official Release',
@@ -154,7 +172,7 @@ export const TRACKS = [
   {
     id: 'snakebite',
     spotifyTrackId: '4LIeossWKj1k7zast1cflb',
-    number: '05',
+    number: '06',
     title: 'Snakebite',
     artist: 'NKD',
     label: 'Spotify Official Release',
@@ -172,7 +190,7 @@ export const TRACKS = [
   {
     id: 'unreal',
     spotifyTrackId: '5tejbLtDGepnZIv7qPKybg',
-    number: '06',
+    number: '07',
     title: 'Unreal',
     artist: 'NKD',
     label: 'Spotify Official Release',
@@ -190,6 +208,16 @@ export const TRACKS = [
 ];
 
 export const ALL_RELEASES = [
+  {
+    title: 'NKD — Resonance',
+    credit: 'Latest Release · NKD',
+    type: 'Spotify Track · Official Audio Preview',
+    previewId: 'resonance',
+    spotifyTrackId: '1YHGBYijcdnQXPEO0dKDmq',
+    previewUrl: 'https://p.scdn.co/mp3-preview/9d875502333e6604a3f370bf2c0d2b64735c1d0e',
+    spotifyUrl: 'https://open.spotify.com/track/1YHGBYijcdnQXPEO0dKDmq?si=33TEzdsgS9Ojx2j5TDrAXQ&utm_source=copy-link',
+    youtubeUrl: 'https://www.youtube.com/results?search_query=NKD+Resonance'
+  },
   {
     title: 'Run',
     credit: 'DJ Annsh feat. NKD',
@@ -291,10 +319,17 @@ export const ALL_RELEASES = [
   },
   {
     title: 'Ram Siya Ram',
-    credit: 'Official Remix · DJ NKD',
+    credit: 'Official Remix · NKD',
     type: 'YouTube Official Release',
     youtubeVideoId: 'cdmn3dDvtmY',
     youtubeUrl: 'https://youtu.be/cdmn3dDvtmY?si=_Ak6Ip5b3y4jw33B'
+  },
+  {
+    title: 'Posham Pa',
+    credit: 'Sunny Jandu x Jappy Bajaj · NKD',
+    type: 'YouTube Official Release',
+    youtubeVideoId: 'BkDRynP-hLM',
+    youtubeUrl: 'https://youtu.be/BkDRynP-hLM?si=BAvrr7KtBHvAmsOk'
   }
 ];
 
@@ -304,6 +339,13 @@ export const PERFORMANCE_GALLERY = [
     title: 'Official Studio Press Portrait',
     caption: 'Signature red-backdrop editorial press portrait',
     src: '/images/nkd-hero-portrait.jpg',
+    aspect: 'portrait'
+  },
+  {
+    id: 'gal-crimson',
+    title: 'Editorial Press Portrait — Crimson',
+    caption: 'Crimson monochrome studio portrait for press & festival features',
+    src: '/images/nkd-red-trench.jpg',
     aspect: 'portrait'
   },
   {
@@ -371,7 +413,13 @@ export const VENUES_PERFORMED = [
   { venue: 'Club 9:38', city: 'Bhopal' },
   { venue: 'M9 Lounge', city: 'Indore' },
   { venue: 'Water Ville', city: 'Bhopal' },
-  { venue: 'Tittos', city: 'Raipur' }
+  { venue: 'Tittos', city: 'Raipur' },
+  { venue: 'Romeo Lane', city: 'Raipur' },
+  { venue: 'Rosado', city: 'Jaipur' },
+  { venue: 'Diego', city: 'Delhi' },
+  { venue: 'Kingdom', city: 'Hyderabad' },
+  { venue: 'Studio Xo', city: 'India' },
+  { venue: 'Edo', city: 'Raipur' }
 ];
 
 export const PLAYED_ALONGSIDE = [
@@ -418,16 +466,16 @@ export const PLAYED_ALONGSIDE = [
 export const PRESS_CLIPPINGS = [
   {
     id: 'clip-hey-mr-dj',
-    outlet: 'Radio Mirchi & Kingfisher National DJ Hunt',
+    outlet: 'Mirchimix National DJ Hunt',
     headline: '“Hey, Mr DJ!” — National Finale Winner',
     summary:
-      'DJ Navin Kumar Dwivedi (NKD) emerged as the deserving winner alongside Bappi Lahiri, adjudged by RJ Vipul and Rizwan Siddiqui.',
+      'Naveen Kumar Dwivedi (NKD) emerged as the deserving winner alongside Bappi Lahiri, adjudged by RJ Vipul and Rizwan Siddiqui.',
     src: '/images/press-hey-mr-dj.jpg'
   },
   {
     id: 'clip-toi-run',
     outlet: 'The Times of India (TOI)',
-    headline: 'Single “Run” — DJ Annsh feat. DJ NKD',
+    headline: 'Single “Run” — DJ Annsh feat. NKD',
     summary:
       'Spotlighted by TOI Top Headlines as an anticipated EDM & Progressive Music anthem collaboration.',
     src: '/images/press-toi-run.jpg'
@@ -445,7 +493,7 @@ export const PRESS_CLIPPINGS = [
     outlet: 'Print Press Feature',
     headline: 'Audio-Video Track Fusion at Hotel Sayaji',
     summary:
-      'Introduced live synchronized audio-video DJ performance concepts combining Garba rhythms and EDM drops.',
+      'Introduced live synchronized audio-video performance concepts combining Garba rhythms and EDM drops.',
     src: '/images/press-sayaji-av.jpg'
   },
   {
@@ -453,7 +501,7 @@ export const PRESS_CLIPPINGS = [
     outlet: 'Club Mirchi 98.3 FM',
     headline: 'Club Mirchi All Stars — New Year Special',
     summary:
-      'Featured in the marquee on-air New Year DJ roster alongside India’s leading club tastemakers.',
+      'Featured in the marquee on-air New Year artist roster alongside India’s leading club tastemakers.',
     src: '/images/press-club-mirchi.jpg'
   }
 ];
@@ -463,7 +511,7 @@ export const TECH_RIDER = {
     title: 'Booth & Audio Specification',
     subtitle: 'Standard Club & Festival Hardware Requirements',
     items: [
-      { label: 'Media Players', value: 'Pioneer DJ CDJ-3000 or CDJ-2000NXS2 (minimum 2–4 decks linked via Pro DJ Link)' },
+      { label: 'Media Players', value: 'Pioneer CDJ-3000 or CDJ-2000NXS2 (minimum 2–4 decks linked via Pro Link)' },
       { label: 'Mixer', value: 'Pioneer DJM-900NXS2, DJM-A9, or DJM-V10 (4-channel club standard)' },
       { label: 'Booth Monitoring', value: 'Dedicated stereo booth monitors angled at ear level with independent mixer booth control' },
       { label: 'Audio-Video Sets', value: 'HDMI / SDI feed to venue LED wall when booked for Audio-Video track sets' },

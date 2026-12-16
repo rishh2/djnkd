@@ -34,7 +34,7 @@ export default function HeroSection() {
         paddingBottom: '0',
         background: `
           radial-gradient(circle at 68% 22%, rgba(34, 52, 168, 0.28) 0%, transparent 48%),
-          radial-gradient(circle at 22% 28%, rgba(22, 163, 74, 0.18) 0%, transparent 44%),
+          radial-gradient(circle at 22% 28%, rgba(255, 253, 1, 0.16) 0%, transparent 44%),
           rgba(15, 16, 14, 0.45)
         `,
         borderBottom: '1px solid var(--hairline)',
@@ -57,7 +57,7 @@ export default function HeroSection() {
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem', minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <NkdLogo height={44} />
+            <NkdLogo height={48} />
             <span
               style={{
                 fontSize: '0.72rem',
@@ -75,23 +75,23 @@ export default function HeroSection() {
             <h1
               className="font-display"
               style={{
-                fontSize: 'clamp(2.65rem, 5.2vw, 4.5rem)',
+                fontSize: 'clamp(3.6rem, 7.6vw, 6.4rem)',
                 fontWeight: 800,
-                lineHeight: 0.98,
-                letterSpacing: '-0.03em',
+                lineHeight: 0.94,
+                letterSpacing: '-0.035em',
                 textTransform: 'uppercase',
-                color: '#ffffff'
+                color: 'var(--accent-lime)'
               }}
             >
-              DJ NKD
+              NKD
               <span
                 style={{
                   display: 'block',
-                  marginTop: '0.22rem',
-                  fontSize: 'clamp(1.55rem, 3.2vw, 2.85rem)',
-                  lineHeight: 1.05,
-                  letterSpacing: '-0.015em',
-                  color: 'var(--accent-lime)',
+                  marginTop: '0.28rem',
+                  fontSize: 'clamp(2.05rem, 4.1vw, 3.6rem)',
+                  lineHeight: 1.02,
+                  letterSpacing: '-0.02em',
+                  color: '#ffffff',
                   whiteSpace: 'nowrap'
                 }}
               >
@@ -133,7 +133,7 @@ export default function HeroSection() {
               rel="noreferrer"
               className="ed-btn"
             >
-              <Instagram size={15} color="#c2f018" />
+              <Instagram size={15} color="#fffd01" />
               Instagram
             </a>
 
@@ -143,7 +143,7 @@ export default function HeroSection() {
               rel="noreferrer"
               className="ed-btn ed-btn-subtle"
             >
-              <Music size={14} color="#c2f018" />
+              <Music size={14} color="#fffd01" />
               Follow on Spotify
             </a>
 
@@ -153,8 +153,8 @@ export default function HeroSection() {
               rel="noreferrer"
               className="ed-btn ed-btn-subtle"
             >
-              <Youtube size={15} color="#c2f018" />
-              Subscribe
+              <Youtube size={15} color="#fffd01" />
+              Subscribe on YouTube
             </a>
 
             <button type="button" onClick={downloadEpkDossier} className="ed-btn ed-btn-subtle">
@@ -201,7 +201,7 @@ export default function HeroSection() {
                 fontWeight: 600
               }}
             >
-              <MessageCircle size={14} color="#c2f018" />
+              <MessageCircle size={14} color="#fffd01" />
               {ARTIST_PROFILE.bookingPhone} (WhatsApp)
             </a>
           </div>
@@ -221,13 +221,13 @@ export default function HeroSection() {
             style={{
               width: '86%',
               aspectRatio: '3 / 3.9',
-              border: '1px solid var(--hairline-lime)',
-              boxShadow: '0 24px 60px rgba(0,0,0,0.6)'
+              border: '3px solid var(--accent-lime)',
+              boxShadow: '0 0 34px rgba(255, 253, 1, 0.36), 0 24px 60px rgba(0, 0, 0, 0.72)'
             }}
           >
             <img
               src="/images/nkd-hero-portrait.jpg"
-              alt="DJ NKD — Official Studio Press Portrait"
+              alt="NKD — Official Studio Press Portrait"
               style={{
                 objectPosition: 'center top'
               }}
@@ -251,13 +251,16 @@ export default function HeroSection() {
               bottom: 0,
               width: '50%',
               aspectRatio: '1 / 1',
-              border: '2px solid var(--accent-lime)',
-              boxShadow: '0 22px 52px rgba(0, 0, 0, 0.75)'
+              border: '3px solid var(--accent-lime)',
+              boxShadow: '0 0 28px rgba(255, 253, 1, 0.45), 0 22px 52px rgba(0, 0, 0, 0.8)'
             }}
           >
             <img
-              src="/images/nkd-live-console.jpg"
-              alt="DJ NKD live behind Pioneer DJ decks"
+              src="/images/nkd-hero-small.jpg"
+              alt="NKD — Studio Session Portrait"
+              style={{
+                objectPosition: 'center 18%'
+              }}
             />
           </div>
         </div>

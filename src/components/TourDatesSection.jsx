@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { VENUES_PERFORMED } from '../data/epkData';
 import RevealOnScroll from './RevealOnScroll';
 
-const CITIES = ['All', 'Bhopal', 'Indore', 'Lucknow', 'Raipur', 'Hyderabad', 'Nagpur', 'Delhi'];
+const CITIES = ['All', 'Bhopal', 'Indore', 'Lucknow', 'Raipur', 'Hyderabad', 'Nagpur', 'Delhi', 'Jaipur'];
 
 export default function TourDatesSection() {
   const [cityFilter, setCityFilter] = useState('All');
@@ -51,7 +51,7 @@ export default function TourDatesSection() {
                 borderRadius: '999px'
               }}
             >
-              {VENUES_PERFORMED.length} Venues · 8+ Cities
+              {VENUES_PERFORMED.length} Venues · 9+ Cities
             </div>
           </div>
         </RevealOnScroll>

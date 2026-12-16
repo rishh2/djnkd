@@ -1,10 +1,97 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Expand, ExternalLink, FolderOpen, X } from 'lucide-react';
 import { DRIVE_LINKS, PERFORMANCE_GALLERY } from '../data/epkData';
 import RevealOnScroll from './RevealOnScroll';
 
+function GalleryVideo({ src, poster }) {
+  const ref = useRef(null);
+  const inViewRef = useRef(false);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+
+    v.defaultMuted = true;
+    v.muted = true;
+    v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+
+    const tryPlay = () => {
+      if (inViewRef.current && v.paused) {
+        v.play().catch(() => {});
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          tryPlay();
+        } else if (!v.paused) {
+          v.pause();
+        }
+      },
+      { rootMargin: '250px', threshold: 0.05 }
+    );
+    observer.observe(v);
+
+    v.addEventListener('loadeddata', tryPlay);
+    v.addEventListener('canplay', tryPlay);
+    window.addEventListener('touchstart', tryPlay, { passive: true });
+    window.addEventListener('scroll', tryPlay, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      v.removeEventListener('loadeddata', tryPlay);
+      v.removeEventListener('canplay', tryPlay);
+      window.removeEventListener('touchstart', tryPlay);
+      window.removeEventListener('scroll', tryPlay);
+    };
+  }, [src]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      disablePictureInPicture
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        display: 'block',
+        transform: 'translateZ(0)'
+      }}
+    />
+  );
+}
+
 export default function VisualsGallerySection() {
   const [lightbox, setLightbox] = useState(null);
+  const lightboxVideoRef = useRef(null);
+
+  useEffect(() => {
+    if (!lightbox?.videoSrc) return;
+    const v = lightboxVideoRef.current;
+    if (!v) return;
+    v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        v.muted = true;
+        v.play().catch(() => {});
+      });
+    }
+  }, [lightbox]);
 
   return (
     <section
@@ -34,7 +121,7 @@ export default function VisualsGallerySection() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'flex-start', maxWidth: '460px' }}>
               <p style={{ color: 'var(--ink-soft)', fontSize: '0.94rem' }}>
-                Original artist portraits and live performance captures from DJ NKD’s official press
+                Original artist portraits and live performance captures from NKD’s official press
                 kit, cleared for promoter flyers and editorial print.
               </p>
               <a
@@ -59,12 +146,16 @@ export default function VisualsGallerySection() {
           }}
         >
           {PERFORMANCE_GALLERY.map((item, idx) => {
-            // Top row: 3 editorial photo frames (span 4 each); Bottom row: 2 live video reels (span 6 each)
-            const colSpan = idx < 3 ? 'span 4' : 'span 6';
-            const height = idx < 3 ? '440px' : '420px';
+            // Top row: 4 editorial photo frames (span 3 each); Bottom row: 2 live video reels (span 6 each)
+            const colSpan = item.videoSrc ? 'span 6' : 'span 3';
+            const height = item.videoSrc ? '420px' : '400px';
 
             return (
-              <div key={item.id} className="gallery-cell" style={{ gridColumn: colSpan }}>
+              <div
+                key={item.id}
+                className={`gallery-cell ${item.videoSrc ? 'is-video' : ''}`}
+                style={{ gridColumn: colSpan }}
+              >
                 <RevealOnScroll delay={idx * 75}>
                   <figure style={{ margin: 0 }}>
                     <div
@@ -72,31 +163,18 @@ export default function VisualsGallerySection() {
                       onClick={() => setLightbox(item)}
                       style={{
                         height,
-                        border: '1px solid var(--hairline-lime)',
+                        border: '3px solid var(--accent-lime)',
                         cursor: 'pointer',
                         boxShadow: '0 20px 50px rgba(0, 0, 0, 0.45)'
                       }}
                     >
                       {item.videoSrc ? (
-                        <video
-                          src={item.videoSrc}
-                          poster={item.src}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          style={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'cover',
-                            display: 'block'
-                          }}
-                        />
+                        <GalleryVideo src={item.videoSrc} poster={item.src} />
                       ) : (
                         <img
                           src={item.src}
                           alt={item.title}
-                          style={{ objectPosition: idx === 0 || idx === 2 ? 'center 20%' : 'center center' }}
+                          style={{ objectPosition: item.id === 'gal-console' ? 'center center' : 'center 20%' }}
                         />
                       )}
 
@@ -243,11 +321,13 @@ export default function VisualsGallerySection() {
             </div>
             {lightbox.videoSrc ? (
               <video
+                ref={lightboxVideoRef}
                 src={lightbox.videoSrc}
                 poster={lightbox.src}
                 controls
                 autoPlay
                 playsInline
+                preload="auto"
                 style={{ width: '100%', maxHeight: '72vh', display: 'block', background: '#0a0b09' }}
               />
             ) : (
@@ -262,10 +342,16 @@ export default function VisualsGallerySection() {
       )}
 
       <style>{`
+        @media (min-width: 821px) and (max-width: 1080px) {
+          .gallery-mosaic .gallery-cell:not(.is-video) { grid-column: span 6 !important; }
+        }
         @media (max-width: 820px) {
           .gallery-mosaic { grid-template-columns: 1fr !important; }
-          .gallery-cell { grid-column: span 1 !important; }
-          .gallery-cell .photo-frame { height: 320px !important; }
+          .gallery-mosaic .gallery-cell,
+          .gallery-mosaic .gallery-cell:not(.is-video),
+          .gallery-mosaic .gallery-cell.is-video { grid-column: 1 / -1 !important; width: 100% !important; }
+          .gallery-cell .photo-frame { height: 340px !important; }
+          .gallery-cell.is-video .photo-frame { height: 380px !important; }
         }
       `}</style>
     </section>

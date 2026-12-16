@@ -164,7 +164,7 @@ export default function TechRiderSection() {
                   Stage Plot Schematic (Top-Down)
                 </div>
                 <p style={{ fontSize: '0.86rem', color: 'var(--ink-soft)' }}>
-                  Standard 90–120 minute setup with linked Pioneer DJ CDJs, 4-channel club mixer,
+                  Standard 90–120 minute setup with linked Pioneer CDJs, 4-channel club mixer,
                   stereo monitors, and optional LED audio-video feed.
                 </p>
               </div>
@@ -181,7 +181,7 @@ export default function TechRiderSection() {
                 <text x="270" y="28" textAnchor="middle" fill="#b6bbb0" fontFamily="sans-serif" fontSize="10" letterSpacing="3">
                   AUDIENCE / MAIN SOUND SYSTEM / STAGE LIGHTING
                 </text>
-                <line x1="36" y1="42" x2="504" y2="42" stroke="#c2f018" strokeOpacity="0.45" strokeDasharray="4 5" />
+                <line x1="36" y1="42" x2="504" y2="42" stroke="#fffd01" strokeOpacity="0.45" strokeDasharray="4 5" />
 
                 <rect x="38" y="88" width="54" height="72" fill="#161814" stroke="#ffffff" strokeWidth="1" />
                 <text x="65" y="128" textAnchor="middle" fill="#ffffff" fontFamily="monospace" fontSize="9">MON L</text>
@@ -189,23 +189,23 @@ export default function TechRiderSection() {
                 <rect x="448" y="88" width="54" height="72" fill="#161814" stroke="#ffffff" strokeWidth="1" />
                 <text x="475" y="128" textAnchor="middle" fill="#ffffff" fontFamily="monospace" fontSize="9">MON R</text>
 
-                <rect x="116" y="96" width="308" height="104" fill="#161814" stroke="#c2f018" strokeWidth="1.4" />
+                <rect x="116" y="96" width="308" height="104" fill="#161814" stroke="#fffd01" strokeWidth="1.4" />
 
                 <rect x="132" y="114" width="56" height="58" fill="#0f100e" stroke="#ffffff" strokeWidth="1" />
-                <circle cx="160" cy="143" r="15" fill="none" stroke="#c2f018" strokeWidth="1.2" />
+                <circle cx="160" cy="143" r="15" fill="none" stroke="#fffd01" strokeWidth="1.2" />
                 <text x="160" y="185" textAnchor="middle" fill="#b6bbb0" fontFamily="monospace" fontSize="8">CDJ L</text>
 
-                <rect x="202" y="110" width="76" height="66" fill="#0f100e" stroke="#c2f018" strokeWidth="1.4" />
-                <text x="240" y="146" textAnchor="middle" fill="#c2f018" fontFamily="monospace" fontSize="9">DJM MIXER</text>
+                <rect x="202" y="110" width="76" height="66" fill="#0f100e" stroke="#fffd01" strokeWidth="1.4" />
+                <text x="240" y="146" textAnchor="middle" fill="#fffd01" fontFamily="monospace" fontSize="9">DJM MIXER</text>
 
                 <rect x="292" y="114" width="56" height="58" fill="#0f100e" stroke="#ffffff" strokeWidth="1" />
-                <circle cx="320" cy="143" r="15" fill="none" stroke="#c2f018" strokeWidth="1.2" />
+                <circle cx="320" cy="143" r="15" fill="none" stroke="#fffd01" strokeWidth="1.2" />
                 <text x="320" y="185" textAnchor="middle" fill="#b6bbb0" fontFamily="monospace" fontSize="8">CDJ R</text>
 
                 <rect x="358" y="114" width="52" height="58" fill="#0f100e" stroke="#ffffff" strokeWidth="1" />
                 <text x="384" y="146" textAnchor="middle" fill="#ffffff" fontFamily="monospace" fontSize="8">AV OUT</text>
 
-                <circle cx="240" cy="240" r="21" fill="#161814" stroke="#c2f018" strokeWidth="1.4" />
+                <circle cx="240" cy="240" r="21" fill="#161814" stroke="#fffd01" strokeWidth="1.4" />
                 <text x="240" y="244" textAnchor="middle" fill="#ffffff" fontFamily="sans-serif" fontSize="9" fontWeight="700">NKD</text>
 
                 <text x="270" y="290" textAnchor="middle" fill="#b6bbb0" fontFamily="monospace" fontSize="9">
