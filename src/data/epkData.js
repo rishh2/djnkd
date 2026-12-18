@@ -17,10 +17,10 @@ export const ARTIST_PROFILE = {
   tagline: 'Music Producer · Bollywood & Electronic Remixer',
   setDuration: '90 – 120 Minutes',
   bookingStatus: 'Available for Clubs, Festivals & Private Events',
-  bookingPhone: '+91 7477081818',
+  bookingPhone: '+91 6263918590',
   bookingEmail: 'djnkdbookings@gmail.com',
   whatsappUrl:
-    'https://wa.me/917477081818?text=Hello%20NKD%20Team!%20I%20would%20like%20to%20book%20NKD%20for%20an%20upcoming%20event.%20Please%20share%20availability%20and%20booking%20details.',
+    'https://wa.me/916263918590?text=Hello%20NKD%20Team!%20I%20would%20like%20to%20book%20NKD%20for%20an%20upcoming%20event.%20Please%20share%20availability%20and%20booking%20details.',
   shortBio:
     'A Music Producer and Remixer from Bhopal with over 15+ years of production craft, 1,000+ live performances, 500+ Bollywood & electronic remixes, and regular airplay on Radio Mirchi 98.3 FM.',
   longBio: [

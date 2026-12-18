@@ -59,7 +59,7 @@ export default function BookingSection() {
       .filter(Boolean)
       .join('\n');
 
-    return `https://wa.me/917477081818?text=${encodeURIComponent(greeting)}`;
+    return `https://wa.me/916263918590?text=${encodeURIComponent(greeting)}`;
   };
 
   const handleSubmit = (e) => {
